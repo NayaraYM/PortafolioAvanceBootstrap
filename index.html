@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Inicio - Nayara Yap</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="estilos.css" />
+    <style>
+      body {
+        font-family: "Poppins", sans-serif;
+      }
+
+      /* Navbar transparente */
+      .navbar {
+        background: transparent !important;
+        transition: background-color 0.4s ease;
+      }
+
+      .navbar.scrolled {
+        background: rgba(0, 0, 0, 0.85) !important;
+        backdrop-filter: blur(6px);
+      }
+
+      /* Efecto hover en enlaces del navbar */
+      .navbar-nav .nav-link {
+        position: relative;
+        color: #fff !important;
+        font-weight: 500;
+        transition: color 0.3s ease;
+      }
+
+      .navbar-nav .nav-link::after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 3px;
+        left: 0;
+        bottom: -4px;
+        background: linear-gradient(90deg, #002f6c, #0a58ca);
+        border-radius: 2px;
+        transition: width 0.3s ease;
+      }
+
+      .navbar-nav .nav-link:hover::after,
+      .navbar-nav .nav-link.active::after {
+        width: 100%;
+      }
+
+      /* Hero */
+      .hero {
+        height: 100vh;
+        background: url("img/mi-fondo.jpeg") center/cover no-repeat;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        text-align: center;
+      }
+      .hero::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.6);
+      }
+      .hero-content {
+        position: relative;
+        z-index: 1;
+      }
+      .hero-content h1 {
+        font-size: 3.5rem;
+        font-weight: 700;
+        text-shadow: 0 0 6px rgba(0, 0, 0, 0.6);
+      }
+      .hero-content p {
+        font-size: 1.25rem;
+        margin-top: 1rem;
+        text-shadow: 0 0 6px rgba(0, 0, 0, 0.6);
+      }
+
+      /* Botón con efecto Glow */
+      .btn-hero {
+        font-size: 1.1rem;
+        padding: 0.75rem 2rem;
+        margin: 1rem 0.5rem 0 0.5rem;
+        background: linear-gradient(90deg, #002f6c, #0a58ca);
+        border: none;
+        box-shadow: 0 0 10px #002f6c, 0 0 20px rgba(0, 47, 108, 0.7);
+        transition: all 0.3s ease;
+      }
+      .btn-hero:hover {
+        box-shadow: 0 0 20px #0a58ca, 0 0 40px rgba(10, 88, 202, 0.9);
+        transform: scale(1.05);
+      }
+
+      /* Sección Habilidades rápidas */
+      .skills {
+        padding: 4rem 0;
+      }
+      .skills .icon-box {
+        text-align: center;
+        padding: 2rem;
+        border-radius: 12px;
+        transition: all 0.3s ease;
+      }
+      .skills .icon-box:hover {
+        background: #f8f9fa;
+        transform: translateY(-5px);
+      }
+      .skills i {
+        font-size: 3rem;
+        color: #0a58ca;
+        margin-bottom: 1rem;
+      }
+
+      /* Footer */
+      footer a {
+        color: #fff;
+        margin: 0 10px;
+        font-size: 1.2rem;
+        transition: color 0.3s ease;
+      }
+      footer a:hover {
+        color: #0a58ca;
+      }
+
+      /* Botón volver arriba */
+      #btnVolverArriba {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        display: none;
+        z-index: 1000;
+        border-radius: 50%;
+        padding: 12px 16px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-dark fixed-top">
+      <div class="container-fluid">
+        <a class="navbar-brand fw-bold" href="index.html">Mi Portafolio</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="offcanvas"
+          data-bs-target="#offcanvasDarkNavbar"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div
+          class="offcanvas offcanvas-end text-bg-dark"
+          tabindex="-1"
+          id="offcanvasDarkNavbar"
+        >
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title">Nayara Yap</h5>
+            <button
+              type="button"
+              class="btn-close btn-close-white"
+              data-bs-dismiss="offcanvas"
+            ></button>
+          </div>
+          <div class="offcanvas-body">
+            <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+              <li class="nav-item">
+                <a class="nav-link active" href="index.html">Inicio</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="sobre-mi.html">Sobre mí</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="proyectos.html">Proyectos</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="habilidades.html">Habilidades</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="contacto.html">Contacto</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-content">
+        <h1>¡Hola! Soy Nayara</h1>
+        <p><span id="typed"></span></p>
+        <a href="sobre-mi.html" class="btn btn-primary btn-hero">Conóceme</a>
+      </div>
+    </section>
+
+    <!-- Habilidades rápidas -->
+    <section class="skills bg-light">
+      <div class="container">
+        <h2 class="text-center mb-5 fw-bold">Lo que me apasiona</h2>
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="icon-box shadow-sm">
+              <div class="icon-circle">
+                <i class="bi bi-code-slash"></i>
+              </div>
+              <h5 class="fw-bold">Desarrollo Web</h5>
+              <p>
+                Me gusta crear páginas web modernas y funcionales con HTML, CSS,
+                JS y frameworks.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="icon-box shadow-sm">
+              <div class="icon-circle">
+                <i class="bi bi-braces"></i>
+              </div>
+              <h5 class="fw-bold">Programación</h5>
+              <p>
+                Experiencia en Python y Java, resolviendo problemas y
+                desarrollando proyectos prácticos.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="icon-box shadow-sm">
+              <div class="icon-circle">
+                <i class="bi bi-lightbulb"></i>
+              </div>
+              <h5 class="fw-bold">Aprendizaje Constante</h5>
+              <p>
+                Siempre busco mejorar y aprender nuevas tecnologías que me
+                ayuden a crecer profesionalmente.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white text-center py-4">
+      <p class="mb-2">&copy; 2025 Nayara Yap. Todos los derechos reservados.</p>
+      <div>
+        <a href="https://github.com/NayaraYM"><i class="bi bi-github"></i></a>
+        <a href="https://www.facebook.com/belen.yapmoreno?locale=es_LA"
+          ><i class="bi bi-facebook"></i
+        ></a>
+        <a href="https://www.instagram.com/be.len8805/"
+          ><i class="bi bi-instagram"></i
+        ></a>
+      </div>
+    </footer>
+
+    <!-- Botón volver arriba -->
+    <button id="btnVolverArriba" class="btn btn-primary shadow">
+      <i class="bi bi-arrow-up"></i>
+    </button>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+    <script>
+      var typed = new Typed("#typed", {
+        strings: [
+          "Estudiante de Ingeniería de Sistemas",
+          "Desarrolladora Web en formación",
+          "Apasionada por la tecnología",
+        ],
+        typeSpeed: 60,
+        backSpeed: 40,
+        loop: true,
+      });
+
+      // Mostrar/ocultar botón volver arriba y navbar scroll
+      const btn = document.getElementById("btnVolverArriba");
+      window.onscroll = function () {
+        if (document.documentElement.scrollTop > 200) {
+          btn.style.display = "block";
+          document.querySelector(".navbar").classList.add("scrolled");
+        } else {
+          btn.style.display = "none";
+          document.querySelector(".navbar").classList.remove("scrolled");
+        }
+      };
+
+      // Acción al hacer clic
+      btn.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    </script>
+  </body>
+</html>
